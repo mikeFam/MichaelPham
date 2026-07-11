@@ -18,8 +18,25 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://michaelpham.cc"),
   title: `${profile.name} — Field notes`,
   description: profile.tagline,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: `${profile.name} — Field notes`,
+    description: profile.tagline,
+    url: "https://michaelpham.cc",
+    siteName: `${profile.name} — Field notes`,
+    locale: "en_AU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${profile.name} — Field notes`,
+    description: profile.tagline,
+  },
 };
 
 export default function RootLayout({
