@@ -19,22 +19,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://michaelpham.cc"),
-  title: `${profile.name} — Field notes`,
+  title: `${profile.name} — ${profile.role}`,
   description: profile.tagline,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: `${profile.name} — Field notes`,
+    title: `${profile.name} — ${profile.role}`,
     description: profile.tagline,
     url: "https://michaelpham.cc",
-    siteName: `${profile.name} — Field notes`,
+    siteName: `${profile.name} — ${profile.role}`,
     locale: "en_AU",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: `${profile.name} — Field notes`,
+    title: `${profile.name} — ${profile.role}`,
     description: profile.tagline,
   },
 };
