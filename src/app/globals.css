@@ -129,6 +129,52 @@ html[data-theme="dark"] .theme-toggle-moon {
   display: none;
 }
 
+/* motion pause control */
+.motion-icon-pause {
+  display: block;
+}
+.motion-icon-play {
+  display: none;
+}
+html[data-motion="off"] .motion-icon-pause {
+  display: none;
+}
+html[data-motion="off"] .motion-icon-play {
+  display: block;
+}
+
+/* visible pause control (WCAG 2.2.2): same treatment as reduced motion */
+html[data-motion="off"] .route-line,
+html[data-motion="off"] .route-start,
+html[data-motion="off"] .route-dot,
+html[data-motion="off"] .route-pin,
+html[data-motion="off"] .route-halo,
+html[data-motion="off"] .pipe-node,
+html[data-motion="off"] .pipe-flow,
+html[data-motion="off"] .land-sun,
+html[data-motion="off"] .land-cloud-1,
+html[data-motion="off"] .land-cloud-2,
+html[data-motion="off"] .land-bird-1,
+html[data-motion="off"] .land-bird-2,
+html[data-motion="off"] .curl-rep,
+html[data-motion="off"] .currently-word,
+html[data-motion="off"] .cursor-blink {
+  animation: none;
+}
+html[data-motion="off"] .route-line {
+  stroke-dashoffset: 0;
+}
+html[data-motion="off"] .route-pin {
+  transform: scale(1);
+}
+html[data-motion="off"] .route-dot {
+  display: none;
+}
+html[data-motion="off"] .currently-word:first-child {
+  opacity: 1;
+  position: static;
+}
+
 /* ---------- travel globe labels ---------- */
 .globe-label {
   position: absolute;

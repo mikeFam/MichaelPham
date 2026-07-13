@@ -2,6 +2,7 @@
 
 import createGlobe from "cobe";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { motionEnabled } from "@/lib/motion";
 
 // [latitude, longitude] — the cities I've been to; `main` marks each
 // country's main city, connected to home by a route line
@@ -146,7 +147,7 @@ export function TravelGlobe() {
     const frame = () => {
       // idle auto-rotation, paused while dragging
       if (pointerStart.current === null) {
-        if (!reducedMotion) phi += 0.0022;
+        if (!reducedMotion && motionEnabled()) phi += 0.0022;
         phi += dragVelocity;
         dragVelocity *= 0.93;
       }

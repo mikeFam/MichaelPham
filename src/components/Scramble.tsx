@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { shouldAnimate } from "@/lib/motion";
 
 const CHARS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ01<>/*+=$#";
 
@@ -21,7 +22,7 @@ export function Scramble({
   const run = useCallback(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!shouldAnimate()) return;
 
     cancelAnimationFrame(raf.current);
     const total = Math.max(12, text.length * 2.5);

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { MotionToggle } from "@/components/MotionToggle";
+import { TerminalButton } from "@/components/TerminalButton";
 import { MobileNav } from "@/components/MobileNav";
 import { Scramble } from "@/components/Scramble";
 
@@ -31,7 +33,9 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <TerminalButton />
+          <MotionToggle />
           <ThemeToggle />
           <MobileNav />
         </div>

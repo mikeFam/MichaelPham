@@ -60,6 +60,18 @@ const interactions = [
     detail:
       "The theme toggle. Inside the Matrix (dark), you're offered the blue pill back to the white Construct (light). Out there, the red pill returns you.",
   },
+  {
+    name: "The operator console",
+    where: "⌘K, anywhere",
+    detail:
+      "A real terminal, not just the styling: typed commands with tab-autocomplete and ↑/↓ history. cd between chapters, cat the resume, toggle the rain, or ask whoami. In the terminal-portfolio genre, interaction — not aesthetics — is the proven differentiator.",
+  },
+  {
+    name: "The motion kill-switch",
+    where: "header",
+    detail:
+      "A visible pause control freezes the rain and every looping animation — WCAG 2.2.2 (Pause, Stop, Hide) honored with an actual button, not just the reduced-motion media query. Your choice persists between visits.",
+  },
 ];
 
 const iterations = [
@@ -86,7 +98,12 @@ const iterations = [
   {
     version: "v4 — The Matrix",
     detail:
-      "Phosphor green on black, terminal type, rain, scramble, scanlines. The color finally has a reason to be green. This is the version you're reading.",
+      "Phosphor green on black, terminal type, rain, scramble, scanlines. The color finally has a reason to be green.",
+  },
+  {
+    version: "v4.1 — The Operator update",
+    detail:
+      "Research-driven: a working ⌘K terminal, a motion pause control, and the rain moved off the main thread. Awards rubrics weigh usability and content over spectacle, so the theatrics learned some manners. This is the version you're reading.",
   },
 ];
 
@@ -237,8 +254,9 @@ export default function ColophonPage() {
               cobe
             </Link>{" "}
             for the globe, and hand-rolled canvas and CSS for everything else
-            that moves. No analytics, no trackers — nobody is watching you
-            read.
+            that moves. The rain renders off the main thread — an
+            OffscreenCanvas in a Web Worker — so it never fights your scroll.
+            No analytics, no trackers — nobody is watching you read.
           </p>
           <p>
             The chaptered field-notes structure owes a debt to personal sites

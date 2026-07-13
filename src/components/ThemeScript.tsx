@@ -3,6 +3,8 @@ const THEME_SCRIPT = `
   try {
     var stored = localStorage.getItem('theme');
     document.documentElement.setAttribute('data-theme', stored || 'dark');
+    var motion = localStorage.getItem('motion');
+    document.documentElement.setAttribute('data-motion', motion || 'on');
   } catch (e) {}
 })();
 `;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motionEnabled } from "@/lib/motion";
 
 const GLYPHS =
   "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789";
@@ -78,6 +79,7 @@ export function CursorGlyphs() {
     let lastY = -1e4;
     let lastSpawn = 0;
     const onMove = (e: PointerEvent) => {
+      if (!motionEnabled()) return;
       const now = performance.now();
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;

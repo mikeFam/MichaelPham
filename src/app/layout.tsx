@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ThemeScript } from "@/components/ThemeScript";
+import { Terminal } from "@/components/Terminal";
 import { profile } from "@/data/experience";
 
 const newsreader = Newsreader({
@@ -57,6 +58,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Terminal />
       </body>
     </html>
   );
