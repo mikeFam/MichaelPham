@@ -6,7 +6,9 @@ import { shouldAnimate } from "@/lib/motion";
 const CHARS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ01<>/*+=$#";
 
 /* Matrix decode effect: characters scramble, then resolve left to right.
-   Runs on hover, and once on mount when `auto` is set. */
+   Runs on hover, and once on mount when `auto` is set. Progress is
+   time-based (not frame-counted) with a settle timeout, so a throttled
+   or backgrounded tab can never leave the text stuck as cipher. */
 export function Scramble({
   text,
   auto = false,
@@ -18,6 +20,7 @@ export function Scramble({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
+  const settle = useRef(0);
 
   const run = useCallback(() => {
     const el = ref.current;
@@ -25,12 +28,13 @@ export function Scramble({
     if (!shouldAnimate()) return;
 
     cancelAnimationFrame(raf.current);
-    const total = Math.max(12, text.length * 2.5);
-    let frame = 0;
+    clearTimeout(settle.current);
+    const duration = Math.max(350, text.length * 45);
+    const start = performance.now();
 
-    const tick = () => {
-      frame++;
-      const resolved = Math.floor((frame / total) * text.length);
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const resolved = Math.floor(t * text.length);
       el.textContent = text
         .split("")
         .map((ch, i) =>
@@ -39,18 +43,25 @@ export function Scramble({
             : CHARS[Math.floor(Math.random() * CHARS.length)],
         )
         .join("");
-      if (frame < total) {
+      if (t < 1) {
         raf.current = requestAnimationFrame(tick);
       } else {
         el.textContent = text;
       }
     };
     raf.current = requestAnimationFrame(tick);
+    // guarantee the final text even if rAF never fires again
+    settle.current = window.setTimeout(() => {
+      el.textContent = text;
+    }, duration + 150);
   }, [text]);
 
   useEffect(() => {
     if (auto) run();
-    return () => cancelAnimationFrame(raf.current);
+    return () => {
+      cancelAnimationFrame(raf.current);
+      clearTimeout(settle.current);
+    };
   }, [auto, run]);
 
   return (

@@ -40,7 +40,7 @@ export default function Home() {
           <TypeLine className="min-h-5 font-mono text-sm text-ink-soft" />
 
           <h1 className="mt-6 text-balance font-serif text-5xl font-semibold tracking-tight sm:text-7xl">
-            <Scramble text="I know SQL" auto />
+            <Scramble text="There is no downtime" auto />
             <span className="text-clay">.</span>
           </h1>
 
